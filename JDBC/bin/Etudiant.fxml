@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="application.controller.ControllerEtudiant"
+      spacing="15" style="-fx-padding: 20;">
+
+    <!-- Titre -->
+    <Label text="Gestion Etudiants"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <!-- Section : Informations Etudiant -->
+    <TitledPane text="Informations Etudiant" collapsible="false">
+        <GridPane hgap="15" vgap="10" style="-fx-padding: 15;">
+
+            <!-- Nom -->
+            <Label text="Nom :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="tfNom" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <!-- Sexe -->
+            <Label text="Sexe :" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <HBox spacing="10" GridPane.rowIndex="0" GridPane.columnIndex="3">
+                <RadioButton fx:id="rbFemme" text="F"/>
+                <RadioButton fx:id="rbHomme" text="M"/>
+            </HBox>
+
+            <!-- Prénom -->
+            <Label text="Prénom :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="tfPrenom" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <!-- Filière -->
+            <Label text="Filière :" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <ComboBox fx:id="cbFiliere"
+                      GridPane.rowIndex="1" GridPane.columnIndex="3">
+            </ComboBox>
+
+            <!-- Boutons -->
+            <VBox spacing="8" GridPane.rowIndex="0" GridPane.columnIndex="4"
+                  GridPane.rowSpan="2">
+                <Button fx:id="btnAjouter"   text="Ajouter"
+                        onAction="#handleAjouter"
+                        style="-fx-pref-width: 90;"/>
+                <Button fx:id="btnSupprimer" text="Supprimer"
+                        onAction="#handleSupprimer"
+                        style="-fx-pref-width: 90;"/>
+                <Button fx:id="btnModifier"  text="Modifier"
+                        onAction="#handleModifier"
+                        style="-fx-pref-width: 90;"/>
+            </VBox>
+        </GridPane>
+    </TitledPane>
+
+    <!-- Section : Liste des étudiants -->
+    <TitledPane text="Liste des étudiants" collapsible="false" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tableView" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId"      text="ID"      prefWidth="60"/>
+                <TableColumn fx:id="colNom"     text="Nom"     prefWidth="130"/>
+                <TableColumn fx:id="colPrenom"  text="Prénom"  prefWidth="130"/>
+                <TableColumn fx:id="colSexe"    text="Sexe"    prefWidth="80"/>
+                <TableColumn fx:id="colFiliere" text="Filière" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </TitledPane>
+</VBox>

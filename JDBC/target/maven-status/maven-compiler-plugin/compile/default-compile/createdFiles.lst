@@ -1,0 +1,6 @@
+application\Etudiant.class
+application\Main.class
+module-info.class
+application\controller\ControllerEtudiant.class
+application\connexion\Connexion.class
+application\manager\EtudiantM.class
